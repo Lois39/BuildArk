@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import { motion } from "framer-motion";
-import { Facebook, Linkedin, Twitter } from "lucide-react";
-import Image from "next/image";
+import { motion } from "framer-motion"
+import { Facebook, Linkedin, Instagram, Twitter } from "lucide-react"
+import Image from "next/image"
 
 export default function Footer() {
   const footerLinks = {
@@ -10,34 +10,36 @@ export default function Footer() {
     coreServices: ["Revamping", "Website development", "App Development", "Web design", "SEO"],
     technology: ["Backend", "Frontend", "Word press"],
     company: ["About us", "Blogs", "Contact us"],
-  };
+  }
 
   const fadeUp = {
     hidden: { opacity: 0, y: 50 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
-  };
+  }
 
   return (
     <footer className="bg-[#3B3C41] w-full text-gray-200 text-sm pt-16 px-5 md:px-32 overflow-hidden">
       <motion.div
-        className="bg-[#303030] rounded-lg flex flex-col md:flex-row mb-16 relative overflow-hidden"
+        className="bg-[#303030] rounded-lg flex flex-col lg:flex-row mb-16 relative overflow-hidden max-md:rounded-[20px]"
         variants={fadeUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
       >
-        <div className="p-8 md:p-12 flex flex-col justify-center text-center md:text-left w-full md:w-3/5">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">Do you need help?</h2>
-          <p className="text-sm md:text-base text-gray-300 leading-relaxed max-w-lg mx-auto md:mx-0">
+        <div className="p-12 lg:w-3/5 max-md:p-6">
+          <h2 className="text-3xl font-bold mb-4 max-md:text-2xl max-md:mb-3">Do you need help?</h2>
+          <p className="text-base text-gray-300 leading-relaxed max-w-lg max-md:text-sm max-md:leading-normal">
             We will provide detailed information about our services, types of work, and top projects.
             We will calculate the cost and prepare a commercial proposal.
           </p>
         </div>
 
-        <div className="w-full md:w-2/5 bg-[#1F1F1F] flex items-center justify-center md:justify-start rounded-none md:rounded-l-[100px] py-6 md:py-0">
-          <button className="text-white text-base md:text-xl font-bold flex items-center hover:text-gray-300 transition-colors">
-            Get consultation <span className="ml-3">&rarr;</span>
-          </button>
+        <div className="absolute right-0 top-0 bottom-0 w-3/5 md:w-2/5 max-md:static max-md:w-full max-md:mt-4">
+          <div className="w-full h-full bg-[#1F1F1F] rounded-l-[100px] flex items-center justify-center pl-10 max-md:rounded-lg max-md:p-4 max-md:justify-center">
+            <button className="text-white text-xl font-bold flex items-center hover:text-gray-300 transition-colors max-md:text-base">
+              Get consultation <span className="ml-3">&rarr;</span>
+            </button>
+          </div>
         </div>
       </motion.div>
 
@@ -58,9 +60,7 @@ export default function Footer() {
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
             >
-              <h6 className="uppercase text-gray-400 mb-6">
-                {category.replace(/([A-Z])/g, " $1")}
-              </h6>
+              <h6 className="uppercase text-gray-400 mb-6">{category.replace(/([A-Z])/g, " $1")}</h6>
               <ul className="space-y-4 mt-4 text-gray-300">
                 {items.map((link, i) => (
                   <li key={i} className="hover:text-white cursor-pointer">{link}</li>
@@ -131,5 +131,5 @@ export default function Footer() {
         </div>
       </motion.div>
     </footer>
-  );
+  )
 }
