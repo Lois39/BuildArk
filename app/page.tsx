@@ -20,7 +20,7 @@ export default function HomePage() {
 
       <Navigation />
 
-      <main className="relative z-10 flex items-center justify-center min-h-[calc(100vh-5rem)] md:min-h-screen px-4 md:px-6 pt-20 md:pt-0">
+      <main className="relative z-10 flex items-center justify-center min-h-[calc(100vh-5rem)] md:min-h-screen px-4 md:px-6 pt-20 md:pt-0 max-md:mt-[-50px]">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -94,8 +94,9 @@ export default function HomePage() {
                 transition: { type: "spring", stiffness: 120, damping: 10, delay: 0.3 },
               },
             }}
+            className="flex justify-center"
           >
-            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-10 md:px-16 py-5 md:py-7 text-lg md:text-xl font-semibold shadow-md max-md:w-full max-md:py-4 max-md:text-base">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-10 md:px-16 py-5 md:py-7 text-lg md:text-xl font-semibold shadow-md max-md:px-8 max-md:py-4 max-md:text-base max-md:w-auto">
               Get Started
             </Button>
           </motion.div>
